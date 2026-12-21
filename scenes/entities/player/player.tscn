@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://f53r84t1lx76"]
 
 [ext_resource type="Script" uid="uid://ccg6yeleabw6" path="res://scenes/entities/player/player.gd" id="1_1hmtu"]
+[ext_resource type="PackedScene" uid="uid://bntrd2vm7il8v" path="res://scenes/entities/player/camera_control.tscn" id="2_635qg"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_0sda6"]
 
@@ -16,3 +17,5 @@ mesh = SubResource("CapsuleMesh_0sda6")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=641678175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_byklb")
+
+[node name="CameraControl" parent="." unique_id=11174089 instance=ExtResource("2_635qg")]

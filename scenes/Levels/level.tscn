@@ -14,6 +14,9 @@ sky_material = SubResource("ProceduralSkyMaterial_byklb")
 background_mode = 2
 sky = SubResource("Sky_muv8p")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ldlrb"]
+albedo_color = Color(0.029045012, 0.37, 0.0110999895, 1)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_byklb"]
 size = Vector3(50, 0.5, 40)
 
@@ -26,9 +29,6 @@ environment = SubResource("Environment_tc7dm")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1404234964]
-transform = Transform3D(0.99756384, 0.028533425, -0.06365694, 0, 0.9125224, 0.40902674, 0.06975932, -0.4080303, 0.9102993, -0.15634203, 3.4558601, 9.710274)
-
 [node name="Entities" type="Node3D" parent="." unique_id=1713322054]
 
 [node name="player" parent="Entities" unique_id=1427748511 instance=ExtResource("1_byklb")]
@@ -40,6 +40,7 @@ transform = Transform3D(0.99756384, 0.028533425, -0.06365694, 0, 0.9125224, 0.40
 [node name="CSGBox3D" type="CSGBox3D" parent="Obstacles/StaticBody3D" unique_id=526877984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
 size = Vector3(50, 0.5, 40)
+material = SubResource("StandardMaterial3D_ldlrb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/StaticBody3D" unique_id=1032897630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
