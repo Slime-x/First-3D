@@ -20,6 +20,9 @@ albedo_color = Color(0.029045012, 0.37, 0.0110999895, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_byklb"]
 size = Vector3(50, 0.5, 40)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_muv8p"]
+size = Vector3(10, 10, 1)
+
 [node name="Level" type="Node3D" unique_id=1277310590]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=324759127]
@@ -45,3 +48,12 @@ material = SubResource("StandardMaterial3D_ldlrb")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/StaticBody3D" unique_id=1032897630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
 shape = SubResource("BoxShape3D_byklb")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="Obstacles" unique_id=1067492067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.692211)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Obstacles/StaticBody3D2" unique_id=996189003]
+size = Vector3(10, 10, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/StaticBody3D2" unique_id=1576113819]
+shape = SubResource("BoxShape3D_muv8p")
