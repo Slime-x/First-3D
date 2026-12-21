@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://2xj662rdrr8v"]
+
+[ext_resource type="PackedScene" uid="uid://f53r84t1lx76" path="res://scenes/entities/player/player.tscn" id="1_byklb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_byklb"]
+sky_top_color = Color(0.46020412, 0.6380176, 0.8591036, 1)
+sky_horizon_color = Color(0.8226254, 0.8593288, 0.9056003, 1)
+ground_horizon_color = Color(0.8226254, 0.8593288, 0.9056003, 1)
+
+[sub_resource type="Sky" id="Sky_muv8p"]
+sky_material = SubResource("ProceduralSkyMaterial_byklb")
+
+[sub_resource type="Environment" id="Environment_tc7dm"]
+background_mode = 2
+sky = SubResource("Sky_muv8p")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_byklb"]
+size = Vector3(50, 0.5, 40)
+
+[node name="Level" type="Node3D" unique_id=1277310590]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=324759127]
+environment = SubResource("Environment_tc7dm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1469894388]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1404234964]
+transform = Transform3D(0.99756384, 0.028533425, -0.06365694, 0, 0.9125224, 0.40902674, 0.06975932, -0.4080303, 0.9102993, -0.15634203, 3.4558601, 9.710274)
+
+[node name="Entities" type="Node3D" parent="." unique_id=1713322054]
+
+[node name="player" parent="Entities" unique_id=1427748511 instance=ExtResource("1_byklb")]
+
+[node name="Obstacles" type="Node3D" parent="." unique_id=77911918]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Obstacles" unique_id=2126784978]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Obstacles/StaticBody3D" unique_id=526877984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
+size = Vector3(50, 0.5, 40)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/StaticBody3D" unique_id=1032897630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
+shape = SubResource("BoxShape3D_byklb")
