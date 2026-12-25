@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://2xj662rdrr8v"]
 
 [ext_resource type="PackedScene" uid="uid://f53r84t1lx76" path="res://scenes/entities/player/player.tscn" id="1_byklb"]
-[ext_resource type="PackedScene" uid="uid://crm5vlup6tb0i" path="res://graphics/gltf/blue/arch_blue.gltf" id="2_muv8p"]
+[ext_resource type="PackedScene" uid="uid://3kprg2oqwnqh" path="res://graphics/gltf/green/arch_tall_green.gltf" id="3_eg4yq"]
+[ext_resource type="PackedScene" uid="uid://g8u1ior5r1c" path="res://graphics/gltf/green/platform_2x2x1_green.gltf" id="3_tc7dm"]
+[ext_resource type="PackedScene" uid="uid://ccxug21ufdykl" path="res://graphics/gltf/neutral/signage_arrows_left.gltf" id="4_87hxj"]
+[ext_resource type="PackedScene" uid="uid://k0yyke1cmi5y" path="res://graphics/gltf/neutral/sign.gltf" id="5_he7fi"]
+[ext_resource type="PackedScene" uid="uid://dq7a0t1v5f6ah" path="res://graphics/gltf/neutral/cone.gltf" id="6_42npc"]
+[ext_resource type="PackedScene" uid="uid://8agigwy2vloh" path="res://graphics/gltf/neutral/bomb.gltf" id="7_neck2"]
+[ext_resource type="PackedScene" uid="uid://dti7uv00hkdqw" path="res://graphics/gltf/neutral/ball.gltf" id="8_bg4jh"]
+[ext_resource type="PackedScene" uid="uid://wm7wrcusnw1k" path="res://graphics/gltf/yellow/bomb_B_yellow.gltf" id="9_neck2"]
+[ext_resource type="PackedScene" uid="uid://cc15h4cb4lpdu" path="res://graphics/gltf/yellow/flag_C_yellow.gltf" id="10_bg4jh"]
+[ext_resource type="PackedScene" uid="uid://cr43o4kwpm6xe" path="res://graphics/gltf/yellow/hoop_yellow.gltf" id="11_43ksg"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_byklb"]
 sky_top_color = Color(0.46020412, 0.6380176, 0.8591036, 1)
@@ -17,12 +26,10 @@ sky = SubResource("Sky_muv8p")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ldlrb"]
 albedo_color = Color(0.029045012, 0.37, 0.0110999895, 1)
+roughness = 0.18
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_byklb"]
-size = Vector3(50, 0.5, 40)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_muv8p"]
-size = Vector3(10, 10, 1)
+size = Vector3(20, 0.5, 20)
 
 [node name="Level" type="Node3D" unique_id=1277310590]
 
@@ -43,21 +50,45 @@ shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Obstacles/StaticBody3D" unique_id=526877984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
-size = Vector3(50, 0.5, 40)
+size = Vector3(20, 0.5, 20)
 material = SubResource("StandardMaterial3D_ldlrb")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/StaticBody3D" unique_id=1032897630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008108497, -0.24194437, -0.00069248676)
 shape = SubResource("BoxShape3D_byklb")
 
-[node name="StaticBody3D2" type="StaticBody3D" parent="Obstacles" unique_id=1067492067]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.692211)
+[node name="arch_tall_green2" parent="Obstacles" unique_id=867725252 instance=ExtResource("3_eg4yq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01672697, -0.029080153, -9.638798)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Obstacles/StaticBody3D2" unique_id=996189003]
-size = Vector3(10, 10, 1)
+[node name="platform_2x2x1_green2" parent="." unique_id=623884947 instance=ExtResource("3_tc7dm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17748761, -0.9093503, -13.575678)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Obstacles/StaticBody3D2" unique_id=1576113819]
-shape = SubResource("BoxShape3D_muv8p")
+[node name="signage_arrows_left2" parent="." unique_id=1046038436 instance=ExtResource("4_87hxj")]
+transform = Transform3D(0.6274154, 0, -0.77868474, 0, 1, 0, 0.77868474, 0, 0.6274154, 8.130329, 0.06879855, -7.7947826)
 
-[node name="arch_blue2" parent="Obstacles" unique_id=1057034663 instance=ExtResource("2_muv8p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59321594, 0.008054733, -2.4504452)
+[node name="sign2" parent="." unique_id=1372915827 instance=ExtResource("5_he7fi")]
+transform = Transform3D(0.7878614, 0, -0.6158526, 0, 1, 0, 0.6158526, 0, 0.7878614, -8.658231, 0.017996738, 8.500246)
+
+[node name="sign3" parent="." unique_id=1673036145 instance=ExtResource("5_he7fi")]
+transform = Transform3D(-0.5428564, 0, -0.8398255, 0, 1, 0, 0.8398255, 0, -0.5428564, 8.756712, 0.017996738, 8.500246)
+
+[node name="cone2" parent="." unique_id=1959194486 instance=ExtResource("6_42npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.703743, 0.008055687, -8.765324)
+
+[node name="bomb2" parent="." unique_id=1671762443 instance=ExtResource("7_neck2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6388235, 0.4080557, 8.094555)
+
+[node name="ball2" parent="." unique_id=1619537549 instance=ExtResource("8_bg4jh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.7023416, 0.90424633, -8.3006935)
+
+[node name="ball3" parent="." unique_id=49223500 instance=ExtResource("8_bg4jh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.842304, 0.90424633, -8.576061)
+
+[node name="bomb_B_yellow2" parent="." unique_id=422402360 instance=ExtResource("9_neck2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.966181, 0.3993409, 8.448056)
+
+[node name="flag_C_yellow2" parent="." unique_id=2062647001 instance=ExtResource("10_bg4jh")]
+transform = Transform3D(0.20837, 0, 0.97805005, 0, 1, 0, -0.97805005, 0, 0.20837, 3.8538523, 0.008055724, -9.302977)
+
+[node name="hoop_yellow2" parent="." unique_id=2066960889 instance=ExtResource("11_43ksg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006284684, 0.008055687, 9.319491)

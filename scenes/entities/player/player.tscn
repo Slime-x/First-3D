@@ -20,3 +20,4 @@ shape = SubResource("CapsuleShape3D_byklb")
 
 [node name="CameraControl" parent="." unique_id=11174089 instance=ExtResource("2_635qg")]
 transform = Transform3D(1, 0, 0, 0, 0.90630776, 0.42261827, 0, -0.42261827, 0.90630776, 0, 1.4, 0)
+min_limit_x = -1.5

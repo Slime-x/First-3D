@@ -23,6 +23,9 @@ func _physics_process(delta: float) -> void:
 	move_logic(delta)
 	jump_logic(delta)
 	
+	if position.y < -20:
+		death_logic()
+	
 	
 	move_and_slide()
 	
@@ -45,3 +48,6 @@ func jump_logic(delta):
 		velocity.y = -jump_velocity
 	var gravity = jump_gravity if velocity.y > 0.0 else fall_gravity
 	velocity.y -= gravity * delta
+func death_logic():
+	velocity = Vector3.ZERO
+	position = Vector3(0,2,0)
