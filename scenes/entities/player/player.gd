@@ -10,7 +10,8 @@ extends CharacterBody3D
 @onready var fall_gravity :float = ((-2.0 * jump_height) / (jump_time_to_decent * jump_time_to_decent)) * -1.0
 ##### TILL HERE 
 
-@export var base_speed := 8.0
+@export var base_speed := 6.0
+@export var run_speed := 10.0
 
 @onready var camera: Node3D = $CameraControl/Camera3D
 
@@ -30,17 +31,17 @@ func move_logic(delta):
 	movement_input = Input.get_vector("left","right","forward","backward").rotated(-camera.global_rotation.y)
 	var vel_2d = Vector2(velocity.x, velocity.z)
 	
+	var speed = run_speed if Input.is_action_pressed("Sprint") else base_speed
+	
 	if movement_input != Vector2.ZERO:
-		vel_2d += movement_input * base_speed * delta
-		vel_2d = vel_2d.limit_length(base_speed)
-		position.x = vel_2d.x
-		position.z = vel_2d.y 
+		velocity.x = movement_input.x * speed
+		velocity.z = movement_input.y * speed
 	else:
-		vel_2d = vel_2d.move_toward(Vector2.ZERO, base_speed * 4.0 * delta)
-		position.x = vel_2d.x
-		position.z = vel_2d.y
+		vel_2d = vel_2d.move_toward(Vector2.ZERO, base_speed * 14.0 * delta)
+		velocity.x = vel_2d.x
+		velocity.z = vel_2d.y
 func jump_logic(delta):
-	if Input.is_action_just_pressed("jump"):
+	if Input.is_action_pressed("jump") and is_on_floor():
 		velocity.y = -jump_velocity
 	var gravity = jump_gravity if velocity.y > 0.0 else fall_gravity
 	velocity.y -= gravity * delta
